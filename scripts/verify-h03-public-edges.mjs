@@ -25,7 +25,9 @@ const request = (origin, path, agent = crawler) => fetch(origin + path, {
 });
 const results = [];
 for (const host of domains) {
-  if (host !== qaHost && !/^dopmi-h03-qa(?:-[a-z0-9-]+)?\.vercel\.app$/.test(host)) {
+  const projectAliases = ['dopmi-h03-qa.vercel.app', 'dopmi-h03-qa-dop-mi.vercel.app'];
+  const generated = /^dopmi-h03(?:-qa)?-[a-z0-9]{9}-dop-mi\.vercel\.app$/.test(host);
+  if (host !== qaHost && !projectAliases.includes(host) && !generated) {
     throw new Error('Only the dedicated QA hostname and its Vercel aliases may be checked.');
   }
   const origin = 'https://' + host;
