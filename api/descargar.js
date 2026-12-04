@@ -93,10 +93,10 @@ function appStoreFor(variant, placement) {
   return store.href;
 }
 
-function downloadPage(google, apple, variant, platform, placement) {
-  const pageUrl = placement
+function downloadPage(google, apple, variant, platform, placement, card) {
+  const pageUrl = card?.url ?? (placement
     ? `${site}/descargar/piloto/${placement.token}`
-    : `${site}/descargar${variant ? `/${variant}` : ''}`;
+    : `${site}/descargar${variant ? `/${variant}` : ''}`);
   const description = 'Descarga DopMi para publicar mascotas en adopción.';
   const android = platform === 'android';
   // Chrome needs a user gesture, including when this URL was typed directly.
@@ -117,7 +117,12 @@ function downloadPage(google, apple, variant, platform, placement) {
   <meta property="og:title" content="Descarga DopMi">
   <meta property="og:description" content="${description}">
   <meta property="og:url" content="${pageUrl}">
-  <meta property="og:image" content="${site}/images/hero-dog.jpg">
+  <meta property="og:image" content="${card?.image ?? `${site}/images/hero-dog.jpg`}">${card ? `
+  <meta property="og:image:alt" content="${card.alt}">
+  <meta property="og:image:width" content="800">
+  <meta property="og:image:height" content="533">
+  <meta property="og:image:type" content="image/jpeg">
+  <link rel="canonical" href="${card.url}">` : ''}
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1rem; color: #161616; background: #fff8e9; font: 1rem/1.5 system-ui, sans-serif; }
@@ -143,6 +148,16 @@ function downloadPage(google, apple, variant, platform, placement) {
 }
 
 export default function handler(request, response) {
+  const pilotRequest = pilotFrom(request);
+  const placement = pilotRequest?.placement;
+  return serveDownload(request, response, {
+    unavailable: pilotRequest && !placement,
+    variant: placement?.variant ?? variantFrom(request),
+    placement,
+  });
+}
+
+export function serveDownload(request, response, { unavailable, variant, placement, card }) {
   response.setHeader('Cache-Control', 'no-store');
   response.setHeader('Vary', 'User-Agent, Sec-CH-UA-Platform, Purpose, Sec-Purpose');
   response.setHeader('Referrer-Policy', 'no-referrer');
@@ -153,16 +168,13 @@ export default function handler(request, response) {
     return response.end();
   }
 
-  const pilotRequest = pilotFrom(request);
-  if (pilotRequest && !pilotRequest.placement) {
+  if (unavailable) {
     response.setHeader('Content-Type', 'text/plain; charset=utf-8');
     response.setHeader('Content-Security-Policy', "default-src 'none'; frame-ancestors 'none'; base-uri 'none'");
     response.setHeader('X-Content-Type-Options', 'nosniff');
     response.statusCode = 404;
     return response.end(request.method === 'HEAD' ? undefined : 'Este enlace no está disponible.');
   }
-  const placement = pilotRequest?.placement;
-  const variant = placement?.variant ?? variantFrom(request);
   const google = playStoreFor(variant, placement);
   const apple = appStoreFor(variant, placement);
   const platform = device(request.headers);
@@ -176,5 +188,5 @@ export default function handler(request, response) {
   response.setHeader('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'");
   response.setHeader('X-Content-Type-Options', 'nosniff');
   response.statusCode = 200;
-  return response.end(request.method === 'HEAD' ? undefined : downloadPage(google, apple, variant, platform, placement));
+  return response.end(request.method === 'HEAD' ? undefined : downloadPage(google, apple, variant, platform, placement, card));
 }

@@ -1,4 +1,9 @@
 {
+  "functions": {
+    "api/preview-h03.js": {
+      "includeFiles": "{assets/h03/neutral.jpg,public/images/hero-dog.jpg}"
+    }
+  },
   "redirects": [
     {
       "source": "/pages/privacy-policy",
@@ -30,6 +35,14 @@
     {
       "source": "/descargar/piloto/:placement([a-f0-9]{32})",
       "destination": "/api/descargar?placement=:placement"
+    },
+    {
+      "source": "/descargar/qa-h03/:sample([a-f0-9]{32})/cover.jpg",
+      "destination": "/api/preview-h03?sample=:sample&asset=cover"
+    },
+    {
+      "source": "/descargar/qa-h03/:sample([a-f0-9]{32})",
+      "destination": "/api/preview-h03?sample=:sample"
     },
     {
       "source": "/descargar/:variant(personal-a|personal-b|pagina-a|pagina-b)",

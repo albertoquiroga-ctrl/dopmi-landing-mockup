@@ -132,12 +132,22 @@ test('wave3 query inputs cannot replace assignment and unknown or duplicate toke
   assert.equal((await request(`/descargar/piloto/${p.token}`, android, 'POST')).status, 405);
 });
 
-test('latest f855224 privacy, legal pages and routing bytes are preserved', () => {
+test('deployed e4016c3 legal pages and existing routing rules are preserved', () => {
   for (const [file, hash] of [
-    ['public/pages/privacy-policy/index.html', '4c044b756c62082c747cef20a47a2e57092c3dad068bd49d4945fa3aedb0a716'],
-    ['public/pages/terms/index.html', 'ad35801269fe7bb956c4d01da8a30eb39ee1cd1fd8f51d6d6aa0d441cdb0054c'],
+    ['public/pages/privacy-policy/index.html', '8b8283f3a8ddfad1957945730834e9545034e75209f0fcab27c97acac7f8528d'],
+    ['public/pages/terms/index.html', 'd7bc5fbf46a3383ad77e33c2ab25fb0fbcfb3f24f1166041a80bd5a032e8cfab'],
     ['public/pages/delete-account/index.html', '0b01bfcf691b7ec62367c03db5631ec0fbaec20eee7e6e22a38cbd31cf15c8e7'],
     ['public/pages/support/index.html', 'd13141416bd99175b6f397fa26d3fcb23d370c910dd3c61069c2f77fb99fcbc9'],
-    ['vercel.json', '9547d27b889c000af7eca0a4666a14008d3a718fa36d322cbda070065d56e041'],
   ]) assert.equal(createHash('sha256').update(readFileSync(new URL(`../${file}`, import.meta.url), 'utf8').replaceAll('\r\n', '\n')).digest('hex'), hash);
+  const config = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url)));
+  assert.deepEqual(config.functions, { 'api/preview-h03.js': { includeFiles: '{assets/h03/neutral.jpg,public/images/hero-dog.jpg}' } });
+  delete config.functions;
+  const qaRoutes = config.rewrites.filter(rule => rule.source.startsWith('/descargar/qa-h03/'));
+  assert.deepEqual(qaRoutes, [
+    { source: '/descargar/qa-h03/:sample([a-f0-9]{32})/cover.jpg', destination: '/api/preview-h03?sample=:sample&asset=cover' },
+    { source: '/descargar/qa-h03/:sample([a-f0-9]{32})', destination: '/api/preview-h03?sample=:sample' },
+  ]);
+  config.rewrites = config.rewrites.filter(rule => !qaRoutes.includes(rule));
+  assert.equal(createHash('sha256').update(JSON.stringify(config, null, 2) + '\n').digest('hex'),
+    '9547d27b889c000af7eca0a4666a14008d3a718fa36d322cbda070065d56e041');
 });
