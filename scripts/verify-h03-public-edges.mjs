@@ -35,6 +35,14 @@ for (const host of domains) {
   for (const path of rejected) {
     const res = await request(origin, path);
     const body = Buffer.from(await res.arrayBuffer());
+    if (host !== qaHost && res.status === 302) {
+      const login = new URL(res.headers.get('location'));
+      assert.equal(login.origin + login.pathname, 'https://vercel.com/sso-api');
+      assert.equal(sha(body), '078d44efe538819a52deef2d03cc221b5b81ea1ae1f577dc80710db061c3766f',
+        host + path + ' returned unexpected authentication bytes');
+      results.push({ host, path, status: 302, reason: 'Vercel authentication', sha256: sha(body) });
+      continue;
+    }
     assert.equal(res.status, 404, host + path);
     assert.equal(sha(body), sha(errorBytes), host + path + ' returned unexpected bytes');
     results.push({ host, path, status: 404, sha256: sha(body) });
