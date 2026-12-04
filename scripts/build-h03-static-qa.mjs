@@ -89,9 +89,18 @@ export async function buildQa(directory) {
       else process.env[key] = saved[index];
     });
   }
-  routes.push({ src: '^/.*$', status: 404, headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
+  // A status-only rule can still return bytes of a file at the requested path on Vercel.
+  // Always replace the response body, including when an internal asset really exists.
+  const errorFile = '/__errors/not-found.txt';
+  assets.set(errorFile, 'No disponible.\n');
+  routes.push({ src: '^/.*$', status: 404, dest: errorFile, headers: {
+    'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store',
+    'X-Content-Type-Options': 'nosniff', 'X-Robots-Tag': 'noindex',
+    'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'; base-uri 'none'",
+  } });
   const tree = join(directory, 'public');
   await mkdir(join(tree, '__cards'), { recursive: true });
+  await mkdir(join(tree, '__errors'), { recursive: true });
   for (const [path, value] of assets) await writeFile(join(tree, path.slice(1)), value);
   await writeFile(join(directory, 'vercel.json'), JSON.stringify({
     framework: null, outputDirectory: 'public', routes,
