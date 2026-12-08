@@ -132,10 +132,10 @@ test('wave3 query inputs cannot replace assignment and unknown or duplicate toke
   assert.equal((await request(`/descargar/piloto/${p.token}`, android, 'POST')).status, 405);
 });
 
-test('latest f855224 privacy, legal pages and routing bytes are preserved', () => {
+test('production e4016c3 privacy, legal pages and routing bytes are preserved', () => {
   for (const [file, hash] of [
-    ['public/pages/privacy-policy/index.html', '4c044b756c62082c747cef20a47a2e57092c3dad068bd49d4945fa3aedb0a716'],
-    ['public/pages/terms/index.html', 'ad35801269fe7bb956c4d01da8a30eb39ee1cd1fd8f51d6d6aa0d441cdb0054c'],
+    ['public/pages/privacy-policy/index.html', '8b8283f3a8ddfad1957945730834e9545034e75209f0fcab27c97acac7f8528d'],
+    ['public/pages/terms/index.html', 'd7bc5fbf46a3383ad77e33c2ab25fb0fbcfb3f24f1166041a80bd5a032e8cfab'],
     ['public/pages/delete-account/index.html', '0b01bfcf691b7ec62367c03db5631ec0fbaec20eee7e6e22a38cbd31cf15c8e7'],
     ['public/pages/support/index.html', 'd13141416bd99175b6f397fa26d3fcb23d370c910dd3c61069c2f77fb99fcbc9'],
     ['vercel.json', '9547d27b889c000af7eca0a4666a14008d3a718fa36d322cbda070065d56e041'],

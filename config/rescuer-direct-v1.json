@@ -1,0 +1,456 @@
+{
+  "schemaVersion": 1,
+  "experimentId": "resc_mty_20261209_direct_v1",
+  "utmCampaign": "dopmi_rescatistas_mty_p60_v1",
+  "appleCampaignPrefix": "resc_mty_direct_v1",
+  "placements": [
+    {
+      "token": "25f63ba6d7340e5f29834ff78c24b0f7",
+      "armId": "R3",
+      "variant": "pagina-a",
+      "channel": "facebook_comment",
+      "isQa": false
+    },
+    {
+      "token": "9b295a65d1d23f364c67766e785a38b0",
+      "armId": "R3",
+      "variant": "pagina-a",
+      "channel": "facebook_comment",
+      "isQa": false
+    },
+    {
+      "token": "e48a17337f4f5f78b14aae678d670726",
+      "armId": "R3",
+      "variant": "pagina-a",
+      "channel": "facebook_comment",
+      "isQa": false
+    },
+    {
+      "token": "2e11fce443516d66dfeace9815cfbe5b",
+      "armId": "R3",
+      "variant": "pagina-a",
+      "channel": "facebook_comment",
+      "isQa": false
+    },
+    {
+      "token": "41b2ff9b80adc88379004faebc4170b9",
+      "armId": "R3",
+      "variant": "pagina-a",
+      "channel": "facebook_comment",
+      "isQa": false
+    },
+    {
+      "token": "df520cec532334083b895790c0d606c1",
+      "armId": "R3",
+      "variant": "pagina-a",
+      "channel": "facebook_comment",
+      "isQa": false
+    },
+    {
+      "token": "e50587697860a9915b1906ced40012d0",
+      "armId": "R3",
+      "variant": "pagina-a",
+      "channel": "facebook_comment",
+      "isQa": false
+    },
+    {
+      "token": "8eeb4f359789830e3fb36ab4ad7f9ad1",
+      "armId": "R3",
+      "variant": "pagina-a",
+      "channel": "facebook_comment",
+      "isQa": false
+    },
+    {
+      "token": "d380ef1ec2acb5b5626cbaf4a8f8d4f9",
+      "armId": "R3",
+      "variant": "pagina-a",
+      "channel": "facebook_comment",
+      "isQa": false
+    },
+    {
+      "token": "8b3f4856a9291cd1c6a7dea6ffbae447",
+      "armId": "R3",
+      "variant": "pagina-a",
+      "channel": "facebook_comment",
+      "isQa": false
+    },
+    {
+      "token": "ce9a074e692965d5e293ccf6b0047204",
+      "armId": "R3",
+      "variant": "pagina-a",
+      "channel": "facebook_comment",
+      "isQa": false
+    },
+    {
+      "token": "c213b47ad5d873d4650aa281e964612f",
+      "armId": "R3",
+      "variant": "pagina-a",
+      "channel": "facebook_comment",
+      "isQa": false
+    },
+    {
+      "token": "f59c2f3de370fb5254fc81e41ede3be0",
+      "armId": "R3",
+      "variant": "pagina-a",
+      "channel": "facebook_comment",
+      "isQa": false
+    },
+    {
+      "token": "4cd7be943c11bbcd1c989e842a9fdc7c",
+      "armId": "R3",
+      "variant": "pagina-a",
+      "channel": "facebook_comment",
+      "isQa": false
+    },
+    {
+      "token": "d94dbe8ca5d54ca386928b117457d61a",
+      "armId": "R3",
+      "variant": "pagina-a",
+      "channel": "facebook_comment",
+      "isQa": false
+    },
+    {
+      "token": "91b30f9a6b7f8eae4476c7aa12dc8f81",
+      "armId": "R3",
+      "variant": "pagina-a",
+      "channel": "facebook_comment",
+      "isQa": false
+    },
+    {
+      "token": "5b139dd5e222640e3837ec737864d893",
+      "armId": "R3",
+      "variant": "pagina-a",
+      "channel": "facebook_comment",
+      "isQa": false
+    },
+    {
+      "token": "9dbe2ab8ab15bba6359aedb525a2c02f",
+      "armId": "R3",
+      "variant": "pagina-a",
+      "channel": "facebook_comment",
+      "isQa": false
+    },
+    {
+      "token": "05e1853bdfe20444e5bc99614a877e37",
+      "armId": "R3",
+      "variant": "pagina-a",
+      "channel": "facebook_comment",
+      "isQa": false
+    },
+    {
+      "token": "51af8d60053a1f97ac95888c2292b223",
+      "armId": "R3",
+      "variant": "pagina-a",
+      "channel": "facebook_comment",
+      "isQa": false
+    },
+    {
+      "token": "446f1cc9a936db0d10f4b7ca36077701",
+      "armId": "R3",
+      "variant": "pagina-a",
+      "channel": "facebook_comment",
+      "isQa": false
+    },
+    {
+      "token": "b131d6f1d933152de4b8f095eb3f0368",
+      "armId": "R3",
+      "variant": "pagina-a",
+      "channel": "facebook_comment",
+      "isQa": false
+    },
+    {
+      "token": "17203c7fc2eccc40f8d139e2a1429d32",
+      "armId": "R3",
+      "variant": "pagina-a",
+      "channel": "facebook_comment",
+      "isQa": false
+    },
+    {
+      "token": "064e66f33a1abcaff98a642a3e928ae6",
+      "armId": "R3",
+      "variant": "pagina-a",
+      "channel": "facebook_comment",
+      "isQa": false
+    },
+    {
+      "token": "26159218a752b25264021a7350078566",
+      "armId": "R3",
+      "variant": "pagina-a",
+      "channel": "facebook_comment",
+      "isQa": false
+    },
+    {
+      "token": "47184c7096f40eea391eee569b334093",
+      "armId": "R3",
+      "variant": "pagina-a",
+      "channel": "facebook_comment",
+      "isQa": false
+    },
+    {
+      "token": "a4e990707da1e8e9c840b7646a82138e",
+      "armId": "R3",
+      "variant": "pagina-a",
+      "channel": "facebook_comment",
+      "isQa": false
+    },
+    {
+      "token": "3a7690e7acc2a4c6408002f7b5aa3721",
+      "armId": "R3",
+      "variant": "pagina-a",
+      "channel": "facebook_comment",
+      "isQa": false
+    },
+    {
+      "token": "79cfec20d2e34103bcb66e7d6a04d859",
+      "armId": "R3",
+      "variant": "pagina-a",
+      "channel": "facebook_comment",
+      "isQa": false
+    },
+    {
+      "token": "a00427b096b8b6887bcc5aa1d0c9fc8c",
+      "armId": "R3",
+      "variant": "pagina-a",
+      "channel": "facebook_comment",
+      "isQa": false
+    },
+    {
+      "token": "4c7d5b231142a3aed3a186f2007e0f02",
+      "armId": "R3",
+      "variant": "pagina-a",
+      "channel": "facebook_comment",
+      "isQa": false
+    },
+    {
+      "token": "e128502d0111051bc44b70ce9ca93083",
+      "armId": "R3",
+      "variant": "pagina-a",
+      "channel": "facebook_comment",
+      "isQa": false
+    },
+    {
+      "token": "4a244c36bea8470a729703c591de6327",
+      "armId": "R4",
+      "variant": "pagina-b",
+      "channel": "messenger",
+      "isQa": false
+    },
+    {
+      "token": "d0f9d3b5598bd4ff1903b1768541dbe5",
+      "armId": "R4",
+      "variant": "pagina-b",
+      "channel": "messenger",
+      "isQa": false
+    },
+    {
+      "token": "9a14cab34471b620ff5bd32468d7a0d0",
+      "armId": "R4",
+      "variant": "pagina-b",
+      "channel": "messenger",
+      "isQa": false
+    },
+    {
+      "token": "4ba7f62beaf4693280c92994b53acdef",
+      "armId": "R4",
+      "variant": "pagina-b",
+      "channel": "messenger",
+      "isQa": false
+    },
+    {
+      "token": "d0aea55b646279eb2227b8a2ca1763a0",
+      "armId": "R4",
+      "variant": "pagina-b",
+      "channel": "messenger",
+      "isQa": false
+    },
+    {
+      "token": "453e07c8c3e795cd41745127cf2bcbd5",
+      "armId": "R4",
+      "variant": "pagina-b",
+      "channel": "messenger",
+      "isQa": false
+    },
+    {
+      "token": "d0faf39993330a9793c7a290639e6e10",
+      "armId": "R4",
+      "variant": "pagina-b",
+      "channel": "messenger",
+      "isQa": false
+    },
+    {
+      "token": "5e0eadf5df6426f95ec0aad3ed4b50c4",
+      "armId": "R4",
+      "variant": "pagina-b",
+      "channel": "messenger",
+      "isQa": false
+    },
+    {
+      "token": "c9c0452ca78b05c095e42e6a5d97172b",
+      "armId": "R4",
+      "variant": "pagina-b",
+      "channel": "messenger",
+      "isQa": false
+    },
+    {
+      "token": "c2a181dd1d6cce58612a8bb0e7f8a9d6",
+      "armId": "R4",
+      "variant": "pagina-b",
+      "channel": "messenger",
+      "isQa": false
+    },
+    {
+      "token": "3596a7fd5c03f9ad0af89fca6dd57231",
+      "armId": "R4",
+      "variant": "pagina-b",
+      "channel": "messenger",
+      "isQa": false
+    },
+    {
+      "token": "d1c5b2d3c0cea3038feb1ca1eb7d63c7",
+      "armId": "R4",
+      "variant": "pagina-b",
+      "channel": "messenger",
+      "isQa": false
+    },
+    {
+      "token": "b75dd3641cf1a6454fcc973c448d059b",
+      "armId": "R4",
+      "variant": "pagina-b",
+      "channel": "messenger",
+      "isQa": false
+    },
+    {
+      "token": "f487fde548b03252caba8794bc22d95e",
+      "armId": "R4",
+      "variant": "pagina-b",
+      "channel": "messenger",
+      "isQa": false
+    },
+    {
+      "token": "d6be41ffbb89de55f68b8286be3da05f",
+      "armId": "R4",
+      "variant": "pagina-b",
+      "channel": "messenger",
+      "isQa": false
+    },
+    {
+      "token": "22d6b404c153b892c110295749266f4d",
+      "armId": "R4",
+      "variant": "pagina-b",
+      "channel": "messenger",
+      "isQa": false
+    },
+    {
+      "token": "d12c7e59649e018b567d7a04ba64b093",
+      "armId": "R4",
+      "variant": "pagina-b",
+      "channel": "messenger",
+      "isQa": false
+    },
+    {
+      "token": "1346d3a3ea27ab89acb3d332c7a1b99d",
+      "armId": "R4",
+      "variant": "pagina-b",
+      "channel": "messenger",
+      "isQa": false
+    },
+    {
+      "token": "5c735cba506f7dd35a7ce17f235cfb8a",
+      "armId": "R4",
+      "variant": "pagina-b",
+      "channel": "messenger",
+      "isQa": false
+    },
+    {
+      "token": "025d2d41cd67362d5592d9122841a239",
+      "armId": "R4",
+      "variant": "pagina-b",
+      "channel": "messenger",
+      "isQa": false
+    },
+    {
+      "token": "998b86300a5a3ae37dfd7218b0b80ea0",
+      "armId": "R4",
+      "variant": "pagina-b",
+      "channel": "messenger",
+      "isQa": false
+    },
+    {
+      "token": "a9b1e9113031b5f58f0268556ed63cff",
+      "armId": "R4",
+      "variant": "pagina-b",
+      "channel": "messenger",
+      "isQa": false
+    },
+    {
+      "token": "8b4a50c9585a9d0c33d2b9e1ebbaa949",
+      "armId": "R4",
+      "variant": "pagina-b",
+      "channel": "messenger",
+      "isQa": false
+    },
+    {
+      "token": "b4464d75bbc0b58e12134c0be82bb9b3",
+      "armId": "R4",
+      "variant": "pagina-b",
+      "channel": "messenger",
+      "isQa": false
+    },
+    {
+      "token": "23fddcecaadcaeefcffeea186e770b7f",
+      "armId": "R4",
+      "variant": "pagina-b",
+      "channel": "messenger",
+      "isQa": false
+    },
+    {
+      "token": "9510b457314984050c0eddeb672a5032",
+      "armId": "R4",
+      "variant": "pagina-b",
+      "channel": "messenger",
+      "isQa": false
+    },
+    {
+      "token": "c3f83cd03673089ad24d88cd9d8eb595",
+      "armId": "R4",
+      "variant": "pagina-b",
+      "channel": "messenger",
+      "isQa": false
+    },
+    {
+      "token": "2d034b01218c42e70ea4603377c5ef5c",
+      "armId": "R4",
+      "variant": "pagina-b",
+      "channel": "messenger",
+      "isQa": false
+    },
+    {
+      "token": "5e7349942810215ce8debc20effedae9",
+      "armId": "R4",
+      "variant": "pagina-b",
+      "channel": "messenger",
+      "isQa": false
+    },
+    {
+      "token": "4e86fb23621ba56cf68bfdff6bcb1e25",
+      "armId": "R4",
+      "variant": "pagina-b",
+      "channel": "messenger",
+      "isQa": false
+    },
+    {
+      "token": "f391002cf0ab34985b9453e584d6a901",
+      "armId": "R4",
+      "variant": "pagina-b",
+      "channel": "messenger",
+      "isQa": false
+    },
+    {
+      "token": "ef2eb057816ca342a302a17a0c447706",
+      "armId": "R4",
+      "variant": "pagina-b",
+      "channel": "messenger",
+      "isQa": false
+    }
+  ]
+}
