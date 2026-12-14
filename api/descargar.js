@@ -4,6 +4,11 @@ const pilot = JSON.parse(readFileSync(new URL('../config/rescuer-pilot-60-v1.jso
 const wave2 = JSON.parse(readFileSync(new URL('../config/rescuer-wave2-24-v1.json', import.meta.url), 'utf8'));
 const wave3 = JSON.parse(readFileSync(new URL('../config/rescuer-wave3-48-v2.json', import.meta.url), 'utf8'));
 const direct = JSON.parse(readFileSync(new URL('../config/rescuer-direct-v1.json', import.meta.url), 'utf8'));
+const commentRefill = (process.env.DOPMI_DIRECT_COMMENT_REFILL ?? '').split(',').filter(Boolean);
+for (const token of commentRefill) {
+  if (!/^[a-f0-9]{32}$/.test(token)) throw new Error('Invalid direct comment placement token');
+  direct.placements.push({ token, armId: 'R3', variant: 'pagina-a', channel: 'facebook_comment', isQa: false });
+}
 const pilotPlacements = new Map();
 for (const [manifest, appleCampaignPrefix] of [
   [pilot, 'resc_mty_p60_v1'],
