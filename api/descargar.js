@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { knownPreview, makeDownloadReceipt, recordGrowthTraffic, socialPlacement } from '../lib/growth-download.js';
 
 const pilot = JSON.parse(readFileSync(new URL('../config/rescuer-pilot-60-v1.json', import.meta.url), 'utf8'));
 const wave2 = JSON.parse(readFileSync(new URL('../config/rescuer-wave2-24-v1.json', import.meta.url), 'utf8'));
@@ -35,8 +36,7 @@ const appleCampaigns = new Map([
 function device(headers) {
   const agent = headers['user-agent'] ?? '';
   const platform = headers['sec-ch-ua-platform'] ?? '';
-  const purpose = `${headers.purpose ?? ''} ${headers['sec-purpose'] ?? ''}`;
-  if (/facebookexternalhit|facebookcatalog|facebot|meta-external|bot\b|crawler|spider/i.test(agent) || /prefetch|prerender/i.test(purpose)) {
+  if (knownPreview(headers)) {
     return null;
   }
 
@@ -62,21 +62,21 @@ function pilotFrom(request) {
     const rewritten = request.query?.placement;
     if (rewritten === undefined && queryTokens.length === 0) return null;
     const token = rewritten ?? queryTokens[0];
-    return { placement: queryTokens.length <= 1 && typeof token === 'string' ? pilotPlacements.get(token) : undefined };
+    return { token: queryTokens.length <= 1 && typeof token === 'string' ? token : undefined };
   }
   if (url.pathname !== '/descargar/piloto' && !url.pathname.startsWith('/descargar/piloto/')) return null;
   const token = url.pathname.match(/^\/descargar\/piloto\/([a-f0-9]{32})\/?$/)?.[1];
-  return { placement: pilotPlacements.get(token) };
+  return { token };
 }
 
 function playStoreFor(variant, placement) {
   if (!variant) return playStore;
   const store = new URL(playStore);
   store.searchParams.set('referrer', new URLSearchParams({
-    utm_source: 'facebook',
-    utm_medium: 'organic_comment',
+    utm_source: placement?.utmSource ?? 'facebook',
+    utm_medium: placement?.utmMedium ?? 'organic_comment',
     utm_campaign: placement ? placement.utmCampaign : `dopmi_rescatistas_mty_${variant}`,
-    utm_content: placement ? placement.token : variant,
+    [placement?.utmCampaign === 'dopmi_social_v1' ? 'dopmi_placement' : 'utm_content']: placement ? placement.token : variant,
   }).toString());
   return store.href;
 }
@@ -87,7 +87,7 @@ function playStoreIntent(google) {
 
 function appStoreFor(variant, placement) {
   const campaign = placement
-    ? `${placement.appleCampaignPrefix}_${placement.armId.toLowerCase()}${placement.isQa ? '_qa' : ''}`
+    ? placement.appleCampaign ?? `${placement.appleCampaignPrefix}_${placement.armId.toLowerCase()}${placement.isQa ? '_qa' : ''}`
     : appleCampaigns.get(variant);
   const provider = process.env.APPLE_CAMPAIGN_PROVIDER_TOKEN;
   if (!campaign || typeof provider !== 'string' || !/^[1-9][0-9]{0,19}$/.test(provider)) return appStore;
@@ -100,19 +100,21 @@ function appStoreFor(variant, placement) {
   return store.href;
 }
 
-function downloadPage(google, apple, variant, platform, placement) {
+function downloadPage(google, apple, variant, platform, placement, proof) {
   const pageUrl = placement
     ? `${site}/descargar/piloto/${placement.token}`
     : `${site}/descargar${variant ? `/${variant}` : ''}`;
-  const description = 'Descarga DopMi para publicar mascotas en adopción.';
+  const description = placement?.audience === 'adopter'
+    ? 'Descarga DopMi para conocer mascotas en adopción.'
+    : 'Descarga DopMi para publicar mascotas en adopción.';
   const android = platform === 'android';
   // Chrome needs a user gesture, including when this URL was typed directly.
   // https://developer.chrome.com/docs/android/intents#considerations
   const links = android
-    ? `<a href="${playStoreIntent(google).replaceAll('&', '&amp;')}">Abrir Google Play</a>
-      <a class="secondary" href="${google.replaceAll('&', '&amp;')}">Ver en el navegador</a>`
-    : `<a href="${google.replaceAll('&', '&amp;')}">Google Play para Android</a>
-      <a href="${apple.replaceAll('&', '&amp;')}">App Store para iPhone y iPad</a>`;
+    ? `<a${proof ? ' data-download-platform="android"' : ''} href="${playStoreIntent(google).replaceAll('&', '&amp;')}">Abrir Google Play</a>
+      <a class="secondary"${proof ? ' data-download-platform="android"' : ''} href="${google.replaceAll('&', '&amp;')}">Ver en el navegador</a>`
+    : `<a${proof ? ' data-download-platform="android"' : ''} href="${google.replaceAll('&', '&amp;')}">Google Play para Android</a>
+      <a${proof ? ' data-download-platform="ios"' : ''} href="${apple.replaceAll('&', '&amp;')}">App Store para iPhone y iPad</a>`;
   return `<!doctype html>
 <html lang="es-MX">
 <head>
@@ -141,47 +143,66 @@ function downloadPage(google, apple, variant, platform, placement) {
   <main>
     <h1>Descarga DopMi</h1>
     <p>${android ? 'Abre Google Play para instalar DopMi.' : 'Elige la tienda de tu celular.'}</p>
-    <nav aria-label="Tiendas de aplicaciones">
+    <nav aria-label="Tiendas de aplicaciones"${proof ? ` data-download-proof="${proof}"` : ''}>
       ${links}
     </nav>
+    ${proof ? '<script src="/download-measurement.js" defer></script>' : ''}
   </main>
 </body>
 </html>`;
 }
 
-export default function handler(request, response) {
-  response.setHeader('Cache-Control', 'no-store');
-  response.setHeader('Vary', 'User-Agent, Sec-CH-UA-Platform, Purpose, Sec-Purpose');
-  response.setHeader('Referrer-Policy', 'no-referrer');
+export function createDownloadHandler({ lookup = socialPlacement, write = recordGrowthTraffic } = {}) {
+  return async function handler(request, response) {
+    response.setHeader('Cache-Control', 'no-store');
+    response.setHeader('Vary', 'User-Agent, Sec-CH-UA-Platform, Purpose, Sec-Purpose');
+    response.setHeader('Referrer-Policy', 'no-referrer');
+    if (request.method !== 'GET' && request.method !== 'HEAD') {
+      response.setHeader('Allow', 'GET, HEAD');
+      response.statusCode = 405;
+      return response.end();
+    }
 
-  if (request.method !== 'GET' && request.method !== 'HEAD') {
-    response.setHeader('Allow', 'GET, HEAD');
-    response.statusCode = 405;
-    return response.end();
-  }
+    const pilotRequest = pilotFrom(request);
+    let placement = pilotPlacements.get(pilotRequest?.token);
+    if (pilotRequest?.token && !placement) {
+      try {
+        placement = await lookup(pilotRequest.token);
+      } catch {
+        response.statusCode = 503;
+        return response.end();
+      }
+    }
+    if (pilotRequest && !placement) {
+      response.setHeader('Content-Type', 'text/plain; charset=utf-8');
+      response.setHeader('Content-Security-Policy', "default-src 'none'; frame-ancestors 'none'; base-uri 'none'");
+      response.setHeader('X-Content-Type-Options', 'nosniff');
+      response.statusCode = 404;
+      return response.end(request.method === 'HEAD' ? undefined : 'Este enlace no está disponible.');
+    }
+    const variant = placement?.variant ?? variantFrom(request);
+    const google = playStoreFor(variant, placement);
+    const apple = appStoreFor(variant, placement);
+    const platform = device(request.headers);
+    const preview = knownPreview(request.headers);
+    const trackable = request.method === 'GET' && placement && !placement.isQa;
+    if (trackable && (preview || platform === 'ios')) {
+      await write({ token: placement.token, platform: platform ?? 'unknown', kind: preview ? 'preview' : 'ios_redirect' });
+    }
+    if (platform === 'ios') {
+      response.setHeader('Location', apple);
+      response.statusCode = 302;
+      return response.end();
+    }
 
-  const pilotRequest = pilotFrom(request);
-  if (pilotRequest && !pilotRequest.placement) {
-    response.setHeader('Content-Type', 'text/plain; charset=utf-8');
-    response.setHeader('Content-Security-Policy', "default-src 'none'; frame-ancestors 'none'; base-uri 'none'");
+    const proof = trackable && !preview ? makeDownloadReceipt(placement.token) : null;
+    const policy = "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'";
+    response.setHeader('Content-Type', 'text/html; charset=utf-8');
+    response.setHeader('Content-Security-Policy', proof ? policy + "; script-src 'self'; connect-src 'self'" : policy);
     response.setHeader('X-Content-Type-Options', 'nosniff');
-    response.statusCode = 404;
-    return response.end(request.method === 'HEAD' ? undefined : 'Este enlace no está disponible.');
-  }
-  const placement = pilotRequest?.placement;
-  const variant = placement?.variant ?? variantFrom(request);
-  const google = playStoreFor(variant, placement);
-  const apple = appStoreFor(variant, placement);
-  const platform = device(request.headers);
-  if (platform === 'ios') {
-    response.setHeader('Location', apple);
-    response.statusCode = 302;
-    return response.end();
-  }
-
-  response.setHeader('Content-Type', 'text/html; charset=utf-8');
-  response.setHeader('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'");
-  response.setHeader('X-Content-Type-Options', 'nosniff');
-  response.statusCode = 200;
-  return response.end(request.method === 'HEAD' ? undefined : downloadPage(google, apple, variant, platform, placement));
+    response.statusCode = 200;
+    return response.end(request.method === 'HEAD' ? undefined : downloadPage(google, apple, variant, platform, placement, proof));
+  };
 }
+
+export default createDownloadHandler();
